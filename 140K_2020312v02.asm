@@ -338,7 +338,7 @@ L017d:  LD      HL,MSG21		  ; 0329CH STORING
         AND     00H
 L018a:  JR      L018A
 L018c:  IN0     A,(RDR1)                 ; Z180 instruction
-        CP      4BH
+        CP      4BH		; "K"
         JR      Z,L01A1
         LD      (8001H),A
         LD      A,(8000H)
@@ -392,7 +392,7 @@ L01d2:  DEC     BC
 		
 L01f9:  IN0     A,(RDR1)                 ; Z180 instruction
         LD      B,A
-        CP      41H
+        CP      41H		;"A"
         JP      NZ,L0212
         LD      A,01H
         LD      (8AF3H),A
