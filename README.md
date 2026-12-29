@@ -11,11 +11,11 @@ Board name: 140K70271 TPB-S.V0
 ## Status Feb. 2026
 
 I copied the EPROM content to a .bin file. This file was run through a Z180 disassembler.\
-In order to do some tracing I used a TRS-80 Model II emulator (https://48k.ca/trs80gp.html).\
+In order to do some tracing I used a TRS-80 Model II emulator (https://48k.ca/trs80gp.html). This emulator also has the option to replace the Z80 with a Z180 processor (-Z180).
 
 First change was enable RAM starting at 8000H using a debug directive.
 
-The disassembly has only started and is not complete.\
+The disassembly has only started and is **not** complete.\
 Parts cleaned are:
 - Text Message area (texts are in Dutch)
 - LCD character font area
