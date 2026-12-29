@@ -191,12 +191,12 @@ L0090:	DEFB	0DDH			; illegal Z180 opcode	WHAT IS THIS ??
 INIT:
 	LD      SP,$0000		; set stack pointer at end of RAM +1
         XOR     A			; init internal devices
-        OUT0    (36H),A                 ; Refresh off
-        OUT0    (34H),A                 ; Z180 instruction, Interrupt Controller
+        OUT0    (RCR),A                 ; Refresh off
+        OUT0    (ITC),A                 ; Z180 instruction, Interrupt Controller
         LD      A,10H
-        OUT0    (32H),A                 ; Z180 instruction, DMA/Wait Controller
+        OUT0    (DCNTL),A                 ; Z180 instruction, DMA/Wait Controller
         LD      A,80H
-        OUT0    (33H),A                 ; Z180 instruction, Interrupt Vector Low Register
+        OUT0    (IL),A                 ; Z180 instruction, Interrupt Vector Low Register
         LD      A,00H
         LD      I,A
         LD      A,04H					;
@@ -222,7 +222,7 @@ INIT:
         LD      A,11H
         OUT0    (TCR),A                 ; Z180 instruction
 ;---------------------------------------------------------------
-;							init external devices 82C55 2x?
+;				; init external devices 82C55 2x?
 ;---------------------------------------------------------------
         LD      A,80H		; Mode 0, Port A, B, C: output
         OUT     (0A3H),A
