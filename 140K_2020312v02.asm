@@ -26,15 +26,15 @@
 ; Sanyo LCM-556-11E 256x128 pixels = 32.768 bit = 4096 bytes
 ; Graphics buffer at 99BDH (PIXELBUFFER)
 
-;	8000	RAM START
-;	99BD	PIXELBUFFER START
-;	A9BC	PIXELBUFFER END
-;   EFFF	END OF CLEAR RAM
+;       8000	RAM START
+;       99BD	PIXELBUFFER START
+;       A9BC	PIXELBUFFER END
+;       EFFF	END OF CLEAR RAM
 ;
 ;
 ;
-;	FFFF	RAM END	
-;  10000	BEGIN OF STACK (WORKING DOWN)
+;       FFFF	RAM END	
+;      10000	BEGIN OF STACK (WORKING DOWN)
 
 
 ; Port Map:
@@ -50,16 +50,16 @@
 ; ASCI Registers port 0 and 1 (Asynchronous Serial Communication Interface)
 		CNTLA0	EQU	0000h	; ASCI Channel Control Register A 0
 		CNTLA1	EQU	0001h	; ASCI Channel Control Register A 1
-		CNTLB0	EQU	0002h	; ASCI Control Register B 0				MPST MP CTS*/PS PEO DR SS2 SS1 SS0
-		CNTLB1	EQU	0003h	; ASCI Control Register B 1				MPST MP CTS*/PS PEO DR SS2 SS1 SS0
+		CNTLB0	EQU	0002h	; ASCI Control Register B 0			MPST MP CTS*/PS PEO DR SS2 SS1 SS0
+		CNTLB1	EQU	0003h	; ASCI Control Register B 1			MPST MP CTS*/PS PEO DR SS2 SS1 SS0
 		STAT0	EQU	0004h	; ASCI Status Register 0
 		STAT1	EQU	0005h	; ASCI Status Register 1
 		TDR0	EQU	0006h	; ASCI Transmit Data Register 0			[NOT USED]
 		TDR1	EQU	0007h	; ASCI Transmit Data Register 1
 		RDR0	EQU	0008h	; ASCI Receive Data FIFO 0
 		RDR1	EQU	0009h	; ASCI Receive Data FIFO 1
-; CSI/O																[NOT USED]
-		CNTR	EQU	000ah	; CSI/O Control Register				EF EE RE TE - SS2 SS1 SS0
+; CSI/O											[NOT USED]
+		CNTR	EQU	000ah	; CSI/O Control Register			EF EE RE TE - SS2 SS1 SS0
 		TRDR	EQU 000bh	; CSI/O Transmit/Receive Data Register
 ; Timer
 		TMDR0L	EQU	000ch	; Timer Data Register Channel 0L		[NOT USED]
@@ -72,10 +72,10 @@
 ;				0013h		
 		TMDR1L	EQU	0014h	; Timer Data Register Channel 1L
 		TMDR1H	EQU	0015h	; Timer Data Register Channel 1H
-		RLDR1L	EQU	0016h	; Reload Register 1L					[NOT USED]
-		RLDR1H	EQU	0017h	; Reload Register 1H					[NOT USED]
+		RLDR1L	EQU	0016h	; Reload Register 1L				[NOT USED]
+		RLDR1H	EQU	0017h	; Reload Register 1H				[NOT USED]
 ; Other
-		FRC	EQU	0018h	; Free Running Counter					[NOT USED]
+		FRC	EQU	0018h	; Free Running Counter				[NOT USED]
 ;		reserved	0019h
 ;					   |
 ;				001fh		
@@ -147,23 +147,23 @@
 ; 
 ; Declarations
 ;
-		LF		EQU	0ah	; Line feed
-		FALSE		EQU	00
-		TRUE		EQU	01
-		DEBUG		EQU	TRUE
-		PIXELBUFFER	EQU	99BDH
-		BUFFERSIZE	EQU	1000H	; 4096 bytes
+	LF		EQU	0ah	; Line feed
+	FALSE		EQU	00
+	TRUE		EQU	01
+	DEBUG		EQU	TRUE
+	PIXELBUFFER	EQU	99BDH
+	BUFFERSIZE	EQU	1000H	; 4096 bytes
 		
 ; START of CODE
 ;		
-		org		0000H
+		org	0000H
 L0000:  DI
 IF Debug = True      
         LD      A,81H		; Turn upper 32K RAM ON on Model II for testing
         OUT     (0FFH),A	;
 ENDIF		
         JP      INIT		; Continue with original code
-		org		0008h
+		org	0008h
 RST08:  JR      RST08		; Restart vectors not used
         org		0010h     
 RST10:  JR      RST10
@@ -185,7 +185,7 @@ L0066:  JR      L0066	; NMI interrupt
 L0084:  DEC     SP
         INC     BC
 
-		org		0090H
+		org	0090H
 L0090:	DEFB	0DDH			; illegal Z180 opcode	WHAT IS THIS ??
 	DEFB	01H     
 INIT:
@@ -331,7 +331,7 @@ L016f:  IN0     A,(STAT1)                 ; CHECK ASCI Status Register 1
         LD      A,B
         OR      C
         JR      NZ,L016F
-L017d:  LD      HL,MSG21				;0329CH	STORING
+L017d:  LD      HL,MSG21		  ; 0329CH STORING
         CALL    MSG2BUFFER
         CALL    PIXELS2LCD
         IN      A,(0C1H)
