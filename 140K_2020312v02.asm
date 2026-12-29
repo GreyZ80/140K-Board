@@ -1,6 +1,6 @@
 ; Disassembly of the file "D:\Documents\Z80\zout\140K27256.bin"
-; PWB ASSY CONTROL 140K70720 TPB-S.V0 of RANK XEROX 8M6 module
-
+; PWB ASSY CONTROL 140K70720 TPB-S.V0 of RANK XEROX 8M6 module.
+; Assemble using ZMAC.
 
 ; HISTORY:
 ; 12/03/25	started
