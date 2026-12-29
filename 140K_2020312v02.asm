@@ -66,19 +66,19 @@
 		TMDR0H	EQU	000dh	; Timer Data Register Channel 0H		[NOT USED]
 		RLDR0L	EQU	000eh	; Timer Reload Register 0L
 		RLDR0H	EQU	000fh	; Timer Reload Register 0H
-		TCR		EQU	0010h	; Timer Control Register
+		TCR	EQU	0010h	; Timer Control Register
 ;		reserved	0011h
-;					0012h
-;					0013h		
+;				0012h
+;				0013h		
 		TMDR1L	EQU	0014h	; Timer Data Register Channel 1L
 		TMDR1H	EQU	0015h	; Timer Data Register Channel 1H
 		RLDR1L	EQU	0016h	; Reload Register 1L					[NOT USED]
 		RLDR1H	EQU	0017h	; Reload Register 1H					[NOT USED]
 ; Other
-		FRC		EQU	0018h	; Free Running Counter					[NOT USED]
+		FRC	EQU	0018h	; Free Running Counter					[NOT USED]
 ;		reserved	0019h
 ;					   |
-;					001fh		
+;				001fh		
 ; DMA 
 		SAROL	EQU	0020h	; DMA Source Address Register Ch OL 
 		SAROH	EQU	0021h	; DMA Source Address Register Ch OH 
@@ -100,22 +100,22 @@
 		DMODE	EQU	0031h	; DMA Mode Register  
 		DCNTL	EQU	0032h	; DMA/WAIT Control Register
 ; Interrupt Control
-		IL		EQU	0033h	; Interrupt Vector Low Register
-		ITC		EQU	0034h	; Int/TRAP Control Register
+		IL	EQU	0033h	; Interrupt Vector Low Register
+		ITC	EQU	0034h	; Int/TRAP Control Register
 ;		reserved	0035h
 ; Refresh
-		RCR		EQU	0036h	; Refresh Control Register
+		RCR	EQU	0036h	; Refresh Control Register
 ;		reserved	0037h
 ; MMU
-		CBR		EQU	0038h	; MMU Common Base Register
-		BBR		EQU	0039h	; MMU Bank Base Register
+		CBR	EQU	0038h	; MMU Common Base Register
+		BBR	EQU	0039h	; MMU Bank Base Register
 		CBAR	EQU	003ah	; MMU Common/Bank Area Register
 ; I/O
 ;		reserved	003bh
-;					003ch
-;					003dh
+;				003ch
+;				003dh
 		OMCR	EQU	003eh	; Operation Mode Control Register
-		ICR		EQU	003fh	; I/O Control Register
+		ICR	EQU	003fh	; I/O Control Register
 
 ;-----------------------
 
@@ -147,10 +147,10 @@
 ; 
 ; Declarations
 ;
-		LF		EQU		0ah	; Line feed
-		FALSE	EQU		00
-		TRUE	EQU		01
-		DEBUG	EQU		TRUE
+		LF		EQU	0ah	; Line feed
+		FALSE		EQU	00
+		TRUE		EQU	01
+		DEBUG		EQU	TRUE
 		PIXELBUFFER	EQU	99BDH
 		BUFFERSIZE	EQU	1000H	; 4096 bytes
 		
@@ -159,12 +159,12 @@
 		org		0000H
 L0000:  DI
 IF Debug = True      
-        LD      A,81H		; Turn upper 32K RAM on on Model II for testing
+        LD      A,81H		; Turn upper 32K RAM ON on Model II for testing
         OUT     (0FFH),A	;
 ENDIF		
         JP      INIT		; Continue with original code
 		org		0008h
-RST08:  JR      RST08
+RST08:  JR      RST08		; Restart vectors not used
         org		0010h     
 RST10:  JR      RST10
         org		0018h      
@@ -186,17 +186,17 @@ L0084:  DEC     SP
         INC     BC
 
 		org		0090H
-L0090:	DEFB	0DDH				; illegal Z180 opcode	WHAT IS THIS ??
-		DEFB	01H     
+L0090:	DEFB	0DDH			; illegal Z180 opcode	WHAT IS THIS ??
+	DEFB	01H     
 INIT:
-		LD      SP,$0000				; set stack pointer at end of RAM +1
+	LD      SP,$0000		; set stack pointer at end of RAM +1
         XOR     A			; init internal devices
         OUT0    (36H),A                 ; Refresh off
-        OUT0    (34H),A                 ; Z180 instruction
+        OUT0    (34H),A                 ; Z180 instruction, Interrupt Controller
         LD      A,10H
-        OUT0    (32H),A                 ; Z180 instruction
+        OUT0    (32H),A                 ; Z180 instruction, DMA/Wait Controller
         LD      A,80H
-        OUT0    (33H),A                 ; Z180 instruction
+        OUT0    (33H),A                 ; Z180 instruction, Interrupt Vector Low Register
         LD      A,00H
         LD      I,A
         LD      A,04H					;
@@ -208,19 +208,19 @@ INIT:
         LD      A,07H
         OUT0    (CNTLB1),A              ; 07H = Baud rate channel 1: EXTERNAL clock connected to pin 50 (CKA1)
         LD      A,00H
-        OUT0    (04H),A                 ; Z180 instruction
+        OUT0    (STAT0),A                 ; Z180 instruction
         LD      A,0CH
-        OUT0    (05H),A                 ; Z180 instruction
+        OUT0    (STAT1),A                 ; Z180 instruction
         LD      A,90H
-        OUT0    (0EH),A                 ; Z180 instruction
+        OUT0    (RLDR0L),A                 ; Z180 instruction
         LD      A,01H
-        OUT0    (0FH),A                 ; Z180 instruction
+        OUT0    (RLDR0H),A                 ; Z180 instruction
         LD      A,90H
-        OUT0    (14H),A                 ; Z180 instruction
+        OUT0    (TMDR1L),A                 ; Z180 instruction
         LD      A,01H
-        OUT0    (15H),A                 ; Z180 instruction
+        OUT0    (TMDR1H),A                 ; Z180 instruction
         LD      A,11H
-        OUT0    (10H),A                 ; Z180 instruction
+        OUT0    (TCR),A                 ; Z180 instruction
 ;---------------------------------------------------------------
 ;							init external devices 82C55 2x?
 ;---------------------------------------------------------------
@@ -236,7 +236,7 @@ INIT:
         OUT     (0C0H),A	; 00 to A	|
         LD      A,04H
         OUT     (0C1H),A	; 04 to B
-        CALL    INITLCD					; init LCD Controller
+        CALL    INITLCD				; init LCD Controller
         CALL    CLEARPIXELBUFFER		; at PIXELBUFFER
         CALL    PIXELS2LCD
 
@@ -244,7 +244,7 @@ ClearRAM8000:
         LD      HL,8000H	; Clear RAM from 8000 - 0EFFFH
         LD      BC,6FFFH	; Note: This also clears the pixel buffer again
 ClRepeat:
-		LD      (HL),00H
+	LD      (HL),00H
         INC     HL
         DEC     BC
         LD      A,B
@@ -286,11 +286,11 @@ ClRepeat:
         LD      A,64H					;      
         OUT0    (CNTLA0),A              ; 64H=  0   1   1   0   0   1   0   0
         LD      A,00H
-        OUT0    (04H),A                 ; Z180 instruction
+        OUT0    (STAT0),A                 ; Z180 instruction
         LD      A,62H					;      
         OUT0    (CNTLA1),A              ; 62H=  0   1   1   0   0   0   1   0
         LD      A,0CH
-        OUT0    (05H),A                 ; Z180 instruction
+        OUT0    (STAT1),A                 ; Z180 instruction
 		
         LD      A,03H
         LD      (8000H),A
@@ -306,24 +306,24 @@ L012c:  IN      A,(0C1H)
         LD      A,74H					;      
         OUT0    (CNTLA0),A              ; 74H=  0   1   1   1   0   1   0   0
         LD      A,00H
-        OUT0    (04H),A                 ; Z180 instruction
+        OUT0    (STAT0),A                 ; Z180 instruction
         LD      A,62H					;      
         OUT0    (CNTLA1),A              ; 62H=  0   1   1   0   0   0   1   0
         LD      A,0CH
-        OUT0    (05H),A                 ; Z180 instruction
-        IN0     A,(08H)                 ; CHECK ASCI Receive Data FIFO 0
+        OUT0    (STAT1),A                 ; Z180 instruction
+        IN0     A,(RDR0)                 ; CHECK ASCI Receive Data FIFO 0
         NOP     
-        IN0     A,(08H)                 ; CHECK ASCI Receive Data FIFO 0
-        IN0     A,(09H)                 ; CHECK ASCI Receive Data FIFO 1
+        IN0     A,(RDR0)                 ; CHECK ASCI Receive Data FIFO 0
+        IN0     A,(RDR1)                 ; CHECK ASCI Receive Data FIFO 1
         NOP     
-        IN0     A,(09H)                 ; CHECK ASCI Receive Data FIFO 1
+        IN0     A,(RDR1)                 ; CHECK ASCI Receive Data FIFO 1
         LD      B,0FH
 L0162:  CALL    DELAY3				; Delay 16x long
         DJNZ    L0162
         LD      A,51H
         CALL    L0FAF
         LD      BC,03E8H
-L016f:  IN0     A,(05H)                 ; CHECK ASCI Status Register 1
+L016f:  IN0     A,(STAT1)                 ; CHECK ASCI Status Register 1
         RLCA    
         JR      C,L018C
         CALL    DELAY
@@ -337,7 +337,7 @@ L017d:  LD      HL,MSG21				;0329CH	STORING
         IN      A,(0C1H)
         AND     00H
 L018a:  JR      L018A
-L018c:  IN0     A,(09H)                 ; Z180 instruction
+L018c:  IN0     A,(RDR1)                 ; Z180 instruction
         CP      4BH
         JR      Z,L01A1
         LD      (8001H),A
@@ -378,11 +378,11 @@ L01d2:  DEC     BC
 
         EX      AF,AF'
         EXX     
-        IN0     A,(05H)                 ; CHECK ASCI Status Register 1
+        IN0     A,(STAT1)                 ; CHECK ASCI Status Register 1
         LD      B,A
         AND     70H
         JR      Z,L01F9
-        IN0     A,(09H)                 ; Z180 instruction
+        IN0     A,(RDR1)                 ; Z180 instruction
         IN0     A,(CNTLA1)                 ; Z180 instruction
         AND     0F7H
         OUT0    (CNTLA1),A                 ; Z180 instruction
@@ -390,7 +390,7 @@ L01d2:  DEC     BC
         LD      (8AF3H),A
         JP      L02E8
 		
-L01f9:  IN0     A,(09H)                 ; Z180 instruction
+L01f9:  IN0     A,(RDR1)                 ; Z180 instruction
         LD      B,A
         CP      41H
         JP      NZ,L0212
@@ -3362,7 +3362,7 @@ L1667:  IN0     A,(04H)                 ; Z180 instruction
         OR      L
         JR      NZ,L1667
         JR      L168A
-L1676:  IN0     A,(08H)                 ; Z180 instruction
+L1676:  IN0     A,(RDR0)                 ; Z180 instruction
         LD      A,B
         AND     70H
         JR      NZ,L168A
@@ -3397,13 +3397,13 @@ L169b:  IN0     A,(04H)                 ; Z180 instruction
 L16aa:  LD      A,B
         AND     70H
         JR      NZ,L16B6
-        IN0     A,(08H)                 ; Z180 instruction
+        IN0     A,(RDR0)                 ; Z180 instruction
         POP     HL
         POP     BC
         AND     A
         RET     
 
-L16b6:  IN0     A,(08H)                 ; Z180 instruction
+L16b6:  IN0     A,(RDR0)                 ; Z180 instruction
         IN0     A,(CNTLA0)                 ; Z180 instruction
         AND     0F7H
         OUT0    (CNTLA0),A                 ; Z180 instruction
@@ -3619,7 +3619,7 @@ L1836:  IN0     A,(04H)                 ; Z180 instruction
         RET     
 
 L184a:  LD      HL,L0000
-L184d:  IN0     A,(08H)                 ; Z180 instruction
+L184d:  IN0     A,(RDR0)                 ; Z180 instruction
         IN0     A,(CNTLA0)                 ; Z180 instruction
         AND     0F7H
         OUT0    (CNTLA0),A                 ; Z180 instruction
@@ -3636,7 +3636,7 @@ L1858:  IN0     A,(04H)                 ; Z180 instruction
 L1866:  LD      A,B
         AND     70H
         JR      NZ,L184A
-        IN0     A,(08H)                 ; Z180 instruction
+        IN0     A,(RDR0)                 ; Z180 instruction
         CP      0F4H
         JR      NZ,L17FB
         CALL    L1696
@@ -4012,14 +4012,14 @@ L1b5a:  XOR     A
         LD      (8C93H),A
         CALL    CLEARPIXELBUFFER
         CALL    PIXELS2LCD
-        LD      HL,MSG01			; Point to first message	0297BH
+        LD      HL,MSG01			; Point to first message 0297BH
         CALL    MSG2BUFFER
         CALL    PIXELS2LCD
         CALL    L042D
         CALL    L17FB
         JR      NC,L1B9E
 L1b89:  CALL    CLEARPIXELBUFFER
-        LD      HL,MSG04					; 2B45H  Gheugenkaart ongeldig
+        LD      HL,MSG04			; 2B45H  Gheugenkaart ongeldig
         CALL    MSG2BUFFER
         CALL    PIXELS2LCD
         CALL    L1876
@@ -6682,26 +6682,26 @@ L3ce6:  AND     A
         JP      L3CCB
 
 ;################################################################
-;#	 															#
-;#				 	#####  ###	#	# #####						#
-;#				 	#	  #   #	#	#	#						#
-;#				 	#	  #   #	##	#	#						#
-;#				 	####  #   #	# #	#	#						#
-;#				 	#	  #   #	#  ##	#						#
-;#				 	#	  #   #	#	#	#						#
-;#				 	#	   ###	#	#	#						#
-;#	 															# 
+;#	 							#
+;#	#####    ###   #     #  #####				#
+;#	#	#   #  #     #    #				#
+;#	#	#   #  ##    #    #				#
+;#	#####   #   #  # #   #	  #				#
+;#	#       #   #  #  ## #	  #				#
+;#	#	#   #  #    ##	  #				#
+;#	#	 ###   #     #	  #				#
+;#	 							# 
 ;################################################################
-;#	 															#
-;#   Bitmap for ascii characters 32 ~ 161	(20H ~ A1H)			#
-;#																#
-;#   8 pixels heigh (top line is empty							#
+;#	 							#
+;#   Bitmap for ascii characters 32 ~ 161	(20H ~ A1H)	#
+;#								#
+;#   8 pixels heigh (top line is empty				#
 ;#   5 pixels wide (with 1 pixel extra for character spacing)	#
-;#																#
+;#								#
 ;################################################################
   		
 L3D05:			; Used for ???
-			DEFB	00,40H,00H,00H,01H,40H,00H,00H
+		DEFB	00,40H,00H,00H,01H,40H,00H,00H
 		
 ; at 3D0DH
 PxChr20H	DEFB	00H, 00H, 00H, 00H, 00H, 00H, 00H, 00H		;SPACE
@@ -6841,7 +6841,7 @@ PxChrA1H	DEFB	00H, 0EH, 11H, 01H, 11H, 0EH, 08H, 06H
 ;=========================== END OF EPROM CODE =====		
 		
 		
-		rst		38H
+	rst	38H
 		
         RST     38H
         RST     38H
@@ -7053,6 +7053,6 @@ PxChrA1H	DEFB	00H, 0EH, 11H, 01H, 11H, 0EH, 08H, 06H
         RST     38H
         RST     38H
         RST     38H
-		DEFB	"FF until end 32K"
-		;######################## END of CODE #########################
+	DEFB	"FF until end 32K"
+	;######################## END of CODE #########################
 
