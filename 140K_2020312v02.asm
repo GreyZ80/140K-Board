@@ -39,12 +39,14 @@
 
 ; Port Map:
 ; Internal Z180 ports used:
-; $00 - $05
-; $08 , $09
-; $0E - $10
-; $14 , $15
-; $32 - $34
-; $36 , $3F
+; $00 - $05		ASCI
+; $08 , $09		ASCI
+; $0E - $10		Timer
+; $14 , $15		Timer
+; $32			DMA/WAIT Control
+; $33 , $34		Interrupt Control
+; $36			Refresh Control
+
 
 ;-----------------------
 ; ASCI Registers port 0 and 1 (Asynchronous Serial Communication Interface)
@@ -55,7 +57,7 @@
 		STAT0	EQU	0004h	; ASCI Status Register 0
 		STAT1	EQU	0005h	; ASCI Status Register 1
 		TDR0	EQU	0006h	; ASCI Transmit Data Register 0			[NOT USED]
-		TDR1	EQU	0007h	; ASCI Transmit Data Register 1
+		TDR1	EQU	0007h	; ASCI Transmit Data Register 1			[NOT USED]
 		RDR0	EQU	0008h	; ASCI Receive Data FIFO 0
 		RDR1	EQU	0009h	; ASCI Receive Data FIFO 1
 ; CSI/O											[NOT USED]
@@ -80,42 +82,42 @@
 ;					   |
 ;				001fh		
 ; DMA 
-		SAROL	EQU	0020h	; DMA Source Address Register Ch OL 
-		SAROH	EQU	0021h	; DMA Source Address Register Ch OH 
-		SAROB	EQU	0022h	; DMA Source Address Register Ch OB 
-		DAROL	EQU	0023h	; DMA Destination Address Register Ch OL 
-		DAROH	EQU	0024h	; DMA Destination Address Register Ch OH 
-		DAROB	EQU	0025h	; DMA Destination Address Register Ch OB 
-		BCROL	EQU	0026h	; DMA Byte Count Register Ch OL 
-		BCROH	EQU	0027h	; DMA Byte Count Register Ch OH 
-		MAR1L	EQU	0028h	; DMA Memory Address Register Ch 1 L 
-		MAR1H	EQU	0029h	; DMA DMA Memory Address Register Ch 1 H 
-		MAR1B	EQU	002ah	; DMA Memory Address Register Ch 1 B  
-		IAR1L	EQU	002bh	; DMA I/O Address Register Ch 1 L 
-		IAR1H	EQU	002ch	; DMA I/O Address Register Ch 1 H 
+		SAROL	EQU	0020h	; DMA Source Address Register Ch OL 		[NOT USED]
+		SAROH	EQU	0021h	; DMA Source Address Register Ch OH 		[NOT USED]
+		SAROB	EQU	0022h	; DMA Source Address Register Ch OB 		[NOT USED]
+		DAROL	EQU	0023h	; DMA Destination Address Register Ch OL 	[NOT USED]
+		DAROH	EQU	0024h	; DMA Destination Address Register Ch OH 	[NOT USED]
+		DAROB	EQU	0025h	; DMA Destination Address Register Ch OB 	[NOT USED]
+		BCROL	EQU	0026h	; DMA Byte Count Register Ch OL 		[NOT USED]
+		BCROH	EQU	0027h	; DMA Byte Count Register Ch OH 		[NOT USED]
+		MAR1L	EQU	0028h	; DMA Memory Address Register Ch 1 L 		[NOT USED]
+		MAR1H	EQU	0029h	; DMA DMA Memory Address Register Ch 1 H 	[NOT USED]
+		MAR1B	EQU	002ah	; DMA Memory Address Register Ch 1 B  		[NOT USED]
+		IAR1L	EQU	002bh	; DMA I/O Address Register Ch 1 L 		[NOT USED]
+		IAR1H	EQU	002ch	; DMA I/O Address Register Ch 1 H 		[NOT USED]
 ;		reserved	002dh
-		BCR1L	EQU	002eh	; DMA Byte Count Register Ch 1 L 
-		BCR1H	EQU	002fh	; DMA Byte Count Register Ch 1 H 
-		DSTAT	EQU	0030h	; DMA Status Register 
-		DMODE	EQU	0031h	; DMA Mode Register  
-		DCNTL	EQU	0032h	; DMA/WAIT Control Register
+		BCR1L	EQU	002eh	; DMA Byte Count Register Ch 1 L 		[NOT USED]
+		BCR1H	EQU	002fh	; DMA Byte Count Register Ch 1 H 		[NOT USED]
+		DSTAT	EQU	0030h	; DMA Status Register 				[NOT USED]
+		DMODE	EQU	0031h	; DMA Mode Register  				[NOT USED]
+		DCNTL	EQU	0032h	; DMA/WAIT Control Register			[Used ONCE to set ....?
 ; Interrupt Control
-		IL	EQU	0033h	; Interrupt Vector Low Register
-		ITC	EQU	0034h	; Int/TRAP Control Register
+		IL	EQU	0033h	; Interrupt Vector Low Register			[Used ONCE to set ....?
+		ITC	EQU	0034h	; Int/TRAP Control Register			[used once to ....?
 ;		reserved	0035h
 ; Refresh
-		RCR	EQU	0036h	; Refresh Control Register
+		RCR	EQU	0036h	; Refresh Control Register			[Used once to turn refresh OFF]
 ;		reserved	0037h
-; MMU
-		CBR	EQU	0038h	; MMU Common Base Register
-		BBR	EQU	0039h	; MMU Bank Base Register
-		CBAR	EQU	003ah	; MMU Common/Bank Area Register
+; MMU									
+		CBR	EQU	0038h	; MMU Common Base Register			[NOT USED]
+		BBR	EQU	0039h	; MMU Bank Base Register			[NOT USED]
+		CBAR	EQU	003ah	; MMU Common/Bank Area Register			[NOT USED]	
 ; I/O
 ;		reserved	003bh
 ;				003ch
 ;				003dh
-		OMCR	EQU	003eh	; Operation Mode Control Register
-		ICR	EQU	003fh	; I/O Control Register
+		OMCR	EQU	003eh	; Operation Mode Control Register		[NOT USED]
+		ICR	EQU	003fh	; I/O Control Register				[NOT USED]
 
 ;-----------------------
 
@@ -137,7 +139,7 @@
 ; 0C3H			99	Control word
 ;
 ; Extra IO:
-; U10 82C55AFP2	used for the LEDS (output)	Needs 13 output bit, so 8255 at 0A0H ~ 0A3H
+; U10 82C55AFP2	used for the LEDS (output)	Needs 13 output bits, so 8255 at 0A0H ~ 0A3H
 ; U14 82C55AFP2
 ; 
 ; Created with dZ80 2.0
@@ -177,7 +179,7 @@ RST28:  JR      RST28
 RST30:  JR      RST30
         org		0038h      
 RST38:  JR      RST38
-;							next memory filled with 00 until 0066H	
+;							next memory fled with 00 unt 0066H	
 		org 	0066H
 L0066:  JR      L0066	; NMI interrupt
 ;							next memory filled with 00 until 0084H
@@ -191,12 +193,12 @@ L0090:	DEFB	0DDH			; illegal Z180 opcode	WHAT IS THIS ??
 INIT:
 	LD      SP,$0000		; set stack pointer at end of RAM +1
         XOR     A			; init internal devices
-        OUT0    (RCR),A                 ; Refresh off
-        OUT0    (ITC),A                 ; Z180 instruction, Interrupt Controller
+        OUT0    (IL),A			; Refresh off
+        OUT0    (ITC),A			; Z180 instruction, Interrupt Controller
         LD      A,10H
-        OUT0    (DCNTL),A                 ; Z180 instruction, DMA/Wait Controller
+        OUT0    (DCNTL),A		; Z180 instruction, DMA/Wait Controller
         LD      A,80H
-        OUT0    (IL),A                 ; Z180 instruction, Interrupt Vector Low Register
+        OUT0    (IL),A			; Z180 instruction, Interrupt Vector Low Register
         LD      A,00H
         LD      I,A
         LD      A,04H					;
@@ -208,17 +210,17 @@ INIT:
         LD      A,07H
         OUT0    (CNTLB1),A              ; 07H = Baud rate channel 1: EXTERNAL clock connected to pin 50 (CKA1)
         LD      A,00H
-        OUT0    (STAT0),A                 ; Z180 instruction
+        OUT0    (STAT0),A               ; Z180 instruction
         LD      A,0CH
-        OUT0    (STAT1),A                 ; Z180 instruction
+        OUT0    (STAT1),A               ; Z180 instruction
         LD      A,90H
-        OUT0    (RLDR0L),A                 ; Z180 instruction
+        OUT0    (RLDR0L),A              ; Z180 instruction
         LD      A,01H
-        OUT0    (RLDR0H),A                 ; Z180 instruction
+        OUT0    (RLDR0H),A              ; Z180 instruction
         LD      A,90H
-        OUT0    (TMDR1L),A                 ; Z180 instruction
+        OUT0    (TMDR1L),A              ; Z180 instruction
         LD      A,01H
-        OUT0    (TMDR1H),A                 ; Z180 instruction
+        OUT0    (TMDR1H),A              ; Z180 instruction
         LD      A,11H
         OUT0    (TCR),A                 ; Z180 instruction
 ;---------------------------------------------------------------
@@ -473,7 +475,7 @@ L0212:  LD      A,(8AF3H)
         IN      A,(0C1H)
         OR      10H
         OUT     (0C1H),A
-L02bc:  IN0     A,(04H)                 ; Z180 instruction
+L02bc:  IN0     A,(STAT0)                 ; Z180 instruction
         AND     02H
         JR      Z,L02BC
         LD      A,(HL)
@@ -670,7 +672,7 @@ L03fb:  LD      A,(8001H)
         RET     
 
 SETLCDREG:
-		PUSH    AF			; send data to LCD controller
+	PUSH    AF			; send data to LCD controller
 L041A:  IN      A,(81H)
         RLCA    			; Wait for bit 7 of HD61830B to become low (non-busy)
         JR      C,L041A
@@ -694,7 +696,7 @@ L0430:  DEC     A
         RET     
 
 INITLCD:
-		LD      A,00H		; Program the LCD Controller
+	LD      A,00H		; Program the LCD Controller
         CALL    SETLCDREG	; Load registers 00 01 02 03   08 09 0A 0B
         LD      A,32H		; With data      32 07 1F 3F   00 00 00 00
         OUT     (80H),A
@@ -797,6 +799,7 @@ L04b1:  LD      C,00H
         LD      (8013H),A
         LD      HL,(8014H)
         JP      (HL)
+	
 L04ef:  PUSH    DE
         LD      D,C
         LD      C,B
@@ -918,7 +921,7 @@ L05d1:  LD      A,(HL)
         RET     
 
 CLEARPIXELBUFFER:
-		LD      HL,PIXELBUFFER	; fill 4K with 00	LCD screen pixel buffer (99BDH)
+	LD      HL,PIXELBUFFER	; fill 4K with 00	LCD screen pixel buffer (99BDH)
         LD      DE,99BEH
         LD      BC,1000H	;4K
         LD      (HL),00H
@@ -926,7 +929,7 @@ CLEARPIXELBUFFER:
         RET     
 
 CLEAR3K5:
-		LD      HL,9BBDH	; fill 3583 bytes with 00
+	LD      HL,9BBDH	; fill 3583 bytes with 00
         LD      DE,9BBEH
         LD      BC,0DFFH
         LD      (HL),00H
@@ -934,7 +937,7 @@ CLEAR3K5:
         RET     
 
 MSG2BUFFER:
-		LD      E,(HL)	;put length of message in DE
+	LD      E,(HL)	;put length of message in DE
         INC     HL		;
         LD      D,(HL)	;
         INC     HL		;
@@ -1013,8 +1016,8 @@ L0668:  LD      (HL),C			; Place pixels in pixel buffer
         INC     IY
         JR      L063B	; Continue with next character in the message
 		
-DoLF:					; process LF in the message		
-		INC     IX		; point to next character in the message
+DoLF:				; process LF in the message		
+	INC     IX		; point to next character in the message
         PUSH    IY		; IY is used as the pointer in the pixel buffer
         POP     HL		; Process using value of IY in HL
         AND     A
@@ -1027,7 +1030,7 @@ DoLF:					; process LF in the message
         POP     IY
         JR      L063B		; continue with the next character in the message
 		
-L068c:  RET     		; Message processing completed. Retrun to the caller
+L068c:  RET     		; Message processing completed. Return to the caller
 
 L068d:  PUSH    HL
         LD      A,40H
@@ -1125,6 +1128,7 @@ L072c:  PUSH    DE
         ADD     IX,DE
         POP     DE
         JR      L06F4
+	
 L0735:  LD      HL,L0EEA
         AND     A
         SBC     HL,BC
@@ -1512,6 +1516,7 @@ L08cf:  RST     38H
         RST     38H
         RST     38H
         RST     38H
+	
 L0925:  CALL    L04EF
         PUSH    BC
         PUSH    DE
@@ -1775,9 +1780,11 @@ L0b00:  LD      HL,(802EH)
         INC     HL
         LD      (801EH),HL
         JR      L0B00
+	
 L0b36:  DEC     HL
         LD      (801EH),HL
         JR      L0B00
+	
 L0b3c:  LD      (802EH),HL
         LD      HL,(8020H)
         LD      A,(8028H)
@@ -1786,6 +1793,7 @@ L0b3c:  LD      (802EH),HL
         INC     HL
         LD      (8020H),HL
         JR      L0B00
+	
 L0b4e:  DEC     HL
         LD      (8020H),HL
         JR      L0B00
@@ -1812,7 +1820,7 @@ L0b5d:  LD      A,(DE)
         LD      A,(8C94H)
         AND     A
         RET     Z
-
+;??????????????
         SCF     
         RET     
 
@@ -1855,6 +1863,7 @@ L0bbd:  LD      A,B
         ADD     HL,DE
         DEC     BC
         JR      L0BBD
+	
 L0bc5:  EX      DE,HL
         POP     HL
         ADD     HL,DE
@@ -1883,6 +1892,7 @@ L0bc5:  EX      DE,HL
         AND     (HL)
         JR      NZ,L0C14
         JR      L0C34
+	
 L0bf1:  CP      01H
         JR      NZ,L0C07
         LD      A,03H
@@ -1896,6 +1906,7 @@ L0bf1:  CP      01H
         AND     (HL)
         JR      NZ,L0C14
         JR      L0C34
+	
 L0c07:  LD      C,A
         SLA     C
         OR      C
@@ -1979,8 +1990,10 @@ L0c9d:  CALL    L0E1F
         JR      NZ,L0CA7
         CALL    L0D2C
         JR      L0C86
+	
 L0ca7:  CALL    L0CBA
         JR      L0C86
+	
 L0cac:  CALL    L0D44
         CALL    L0A0D
         CALL    L0FD5
@@ -2031,6 +2044,7 @@ L0cec:  DJNZ    L0CFF
         LD      C,80H
         LD      A,(HL)
         JR      L0D08
+	
 L0cff:  PUSH    AF
         LD      A,(HL)
         SLA     C
@@ -2059,6 +2073,7 @@ L0d19:  SRL     C
         LD      B,08H
         LD      A,(HL)
         JR      L0CC2
+	
 L0d2c:  PUSH    HL
         LD      DE,(80B0H)
         LD      HL,(80AEH)
@@ -2109,11 +2124,13 @@ L0d83:  LD      A,(HL)
         INC     HL
         DJNZ    L0D83
         JR      L0D9E
+	
 L0d8c:  LD      C,0FFH
 L0d8e:  SLA     A
         JR      C,L0D96
         SRL     C
         JR      L0D8E
+	
 L0d96:  LD      A,(HL)
         OR      C
         LD      (HL),A
@@ -2128,6 +2145,7 @@ L0da3:  LD      A,(HL)
         DEC     HL
         DJNZ    L0DA3
         JR      L0DBE
+	
 L0dac:  LD      C,0FFH
 L0dae:  SRL     A
         JR      C,L0DB6
@@ -2452,19 +2470,19 @@ L0f98:  IN      A,(0A1H)
         JP      L1AFF
 		
         PUSH    AF
-L0fa3:  IN0     A,(04H)                 ; Z180 instruction
+L0fa3:  IN0     A,(STAT0)                 ; Z180 instruction
         AND     02H
         JR      Z,L0FA3
         POP     AF
         OUT0    (06H),A                 ; Z180 instruction
         RET     
-
+;---------------------------- WAIT for input and ECHO back -----------------------------
 L0faf:  PUSH    AF
 L0fb0:  IN0     A,(05H)                 ;CHECK ASCI Status Register 1
         AND     02H																	;////////////////////////////////////
         JR      Z,L0FB0		;<<<<<<<<<<<<<<<<< HANGS HERE "FOREVER" DURING EXECUTION  <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
         POP     AF																	;////////////////////////////////////
-		OUT0    (07H),A                 ; ASCI Transmit Data Register 1
+	OUT0    (07H),A                 ; ASCI Transmit Data Register 1
         RET     
 
 L0fbc:  PUSH    AF
@@ -2769,6 +2787,7 @@ L11fc:  LD      E,(IY+01H)
         CALL    L0FD5
         CALL    L0A08
         JR      L11DE
+	
 L123a:  LD      A,(IY+00H)
         AND     1FH
         DEC     A
@@ -2817,6 +2836,7 @@ L126b:  LD      E,(IX+00H)
         CALL    L0A08
         CALL    L0FD5
         JP      L11DE
+	
 L12b7:  LD      HL,955DH
         LD      BC,0460H
 L12bd:  LD      A,(HL)
@@ -3348,12 +3368,12 @@ L164e:  PUSH    BC
         IN0     A,(CNTLA0)              ; Z180 instruction
         AND     0EFH
         OUT0    (CNTLA0),A              ; Z180 instruction
-L165c:  IN0     A,(04H)                 ; Z180 instruction
+L165c:  IN0     A,(STAT0)                 ; Z180 instruction
         AND     02H
         JR      Z,L165C
         POP     AF
         OUT0    (06H),A                 ; Z180 instruction
-L1667:  IN0     A,(04H)                 ; Z180 instruction
+L1667:  IN0     A,(STAT0)                 ; Z180 instruction
         LD      B,A
         AND     80H
         JR      NZ,L1676
@@ -3385,7 +3405,7 @@ L168a:  IN0     A,(CNTLA0)              ; Z180 instruction
 L1696:  PUSH    BC
         PUSH    HL
         LD      HL,0FFFFH
-L169b:  IN0     A,(04H)                 ; Z180 instruction
+L169b:  IN0     A,(STAT0)                 ; Z180 instruction
         LD      B,A
         AND     80H
         JR      NZ,L16AA
@@ -3605,7 +3625,7 @@ L180e:  IN      A,(0C0H)
         SET     5,A
         OUT     (0C1H),A
         LD      HL,0BB8H
-L1836:  IN0     A,(04H)                 ; Z180 instruction
+L1836:  IN0     A,(STAT0)                 ; Z180 instruction
         LD      B,A
         AND     80H
         JR      NZ,L1866
@@ -3623,7 +3643,7 @@ L184d:  IN0     A,(RDR0)                 ; Z180 instruction
         IN0     A,(CNTLA0)                 ; Z180 instruction
         AND     0F7H
         OUT0    (CNTLA0),A                 ; Z180 instruction
-L1858:  IN0     A,(04H)                 ; Z180 instruction
+L1858:  IN0     A,(STAT0)                 ; Z180 instruction
         AND     80H
         JR      NZ,L184D
         DEC     HL
@@ -4359,6 +4379,7 @@ L1e94:  LD      HL,L1EA2
 		
 L1e9d:  CALL    L0FBC
         JR      L1E74
+	
 L1ea2:  XOR     A
         CALL    L06E5
         JP      C,L1F89
@@ -4393,8 +4414,10 @@ L1ea2:  XOR     A
         CALL    L0595
         CALL    PIXELS2LCD
         JP      L1E94
+	
         CALL    L0FBC
         JP      L1E74
+	
 L1ef8:  LD      A,20H
         LD      (8000H),A
         LD      HL,8AFEH
@@ -4411,6 +4434,7 @@ L1ef8:  LD      A,20H
         CALL    L192D
         CALL    PIXELS2LCD
         JP      L1E94
+	
 L1f20:  CP      81H
         JR      NZ,L1F2A
         LD      HL,L1E94
@@ -4419,6 +4443,7 @@ L1f2a:  CP      80H
         JR      NZ,L1F34
         LD      HL,L1E94
         JP      L23DD
+	
 L1f34:  CP      82H
         JP      C,L1E94
         CP      89H
@@ -4433,6 +4458,7 @@ L1f34:  CP      82H
         JP      NZ,L1D4B
         CALL    L0FBC
         JP      L1CCE
+	
 L1f53:  CP      8EH
         JP      Z,L232B
         CP      8FH
@@ -4485,6 +4511,7 @@ L1f89:  LD      A,(8AA0H)
 L1fd8:  LD      HL,L1FE1
         CALL    L049E
         JP      L1AFF
+	
 L1fe1:  XOR     A
         CALL    L06E5
         JR      C,L1FF8
@@ -4495,6 +4522,7 @@ L1fe1:  XOR     A
         CP      90H
         JP      Z,L1CA3
         JR      L1FD8
+	
 L1ff8:  LD      A,(8B10H)
         INC     A
         LD      (8B10H),A
@@ -4515,6 +4543,7 @@ L1ff8:  LD      A,(8B10H)
         CALL    L0925
         CALL    L0FD5
         JP      L2094
+	
 L2036:  LD      A,(8B10H)
         AND     A
         JR      NZ,L2066
@@ -4533,6 +4562,7 @@ L2036:  LD      A,(8B10H)
 L205d:  LD      HL,L2066
         CALL    L049E
         JP      L1AFF
+	
 L2066:  XOR     A
         CALL    L06E5
         JR      C,L207D
@@ -4575,6 +4605,7 @@ L2094:  LD      A,01H
         CALL    L06A6
         CALL    L1064
         JP      L2233
+	
         CP      8EH
         JP      NZ,L2094
         JP      L2330
@@ -4591,6 +4622,7 @@ L20d4:  LD      HL,PIXELBUFFER
 L20f1:  LD      HL,20FAH
         CALL    L049E
         JP      L1AFF
+	
         XOR     A
         CALL    L06E5
         JR      C,L20F1
@@ -4603,6 +4635,7 @@ L20f1:  LD      HL,20FAH
         CALL    L0A21
         CALL    L0FBC
         JP      L2330
+	
 L2118:  LD      A,(8A9FH)
         AND     A
         JP      NZ,L228F
@@ -4623,6 +4656,7 @@ L2118:  LD      A,(8A9FH)
         LD      (8B0CH),BC
         CALL    L0956
         JP      L228F
+	
 L214b:  LD      A,(8B10H)
         INC     A
         LD      (8B10H),A
@@ -4648,6 +4682,7 @@ L214b:  LD      A,(8B10H)
         CP      10H
         JP      Z,L226C
         JP      L228F
+	
 L2188:  LD      HL,PIXELBUFFER
         LD      DE,0A9BDH
         LD      BC,1000H
@@ -4673,6 +4708,7 @@ L21a5:  LD      HL,21AEH
         CALL    L0FBC
         CALL    L0A21
         JP      L2330
+	
 L21cc:  LD      A,(8C96H)
         AND     A
         JR      Z,L21DC
@@ -4680,6 +4716,7 @@ L21cc:  LD      A,(8C96H)
         LD      (8C96H),A
         CALL    L0FBC
         JP      L228F
+	
 L21dc:  LD      A,(8000H)
         CP      20H
         JP      NZ,L228F
@@ -4730,6 +4767,7 @@ L2233:  LD      A,(8B0EH)
         LD      A,01H
         LD      (8A9FH),A
         JR      L228C
+	
 L225d:  CP      0FH
         JR      Z,L226C
         CP      10H
@@ -4760,6 +4798,7 @@ L229f:  CP      81H
         JR      NZ,L22A9
         LD      HL,L228F
         JP      L2673
+	
 L22a9:  CP      8FH
         JR      NZ,L22DD
         LD      A,(8B0EH)
@@ -4781,6 +4820,7 @@ L22a9:  CP      8FH
         CALL    L0FC4
         CALL    L0A21
         JP      L1BDE
+	
 L22dd:  CP      82H
         JR      C,L22FD
         CP      89H
@@ -4796,6 +4836,7 @@ L22dd:  CP      82H
         CALL    L0FBC
         CALL    L0FC4
         JP      L1CCE
+	
 L22fd:  CP      89H
         JP      NZ,L231B
         CALL    L0FBC
@@ -4807,6 +4848,7 @@ L22fd:  CP      89H
         LD      (8017H),A
         CALL    L0E98
         JP      L228F
+	
 L231b:  CP      80H
         JR      NZ,L232B
         LD      A,(8B10H)
@@ -4814,6 +4856,7 @@ L231b:  CP      80H
         JR      NZ,L232B
         LD      HL,L228F
         JP      L23DD
+	
 L232b:  CP      8EH
         JP      NZ,L23AD
 L2330:  LD      A,(8B10H)
@@ -4833,6 +4876,7 @@ L2330:  LD      A,(8B10H)
         LD      A,(8B0EH)
         LD      (0BFA6H),A
         JR      L238F
+	
 L2357:  LD      A,(8B0EH)
         AND     A
         JP      Z,L2233
@@ -4875,6 +4919,7 @@ L238f:  CALL    L1184
         XOR     A
         LD      (8A9FH),A
         JP      L2233
+	
 L23ad:  CP      8DH
         JP      NZ,L23CC
         LD      A,(8C96H)
@@ -4884,6 +4929,7 @@ L23ad:  CP      8DH
         LD      (8C96H),A
         CALL    L0FBC
         JP      L228F
+	
 L23c2:  LD      A,(8B10H)
         AND     A
         JP      Z,L228F
@@ -4895,6 +4941,7 @@ L23cc:  CP      8AH
 L23d5:  CP      90H
         JP      NZ,L228F
         JP      L1CA3
+	
 L23dd:  CALL    L0FBC
         LD      (89BAH),HL
         LD      HL,PIXELBUFFER
@@ -4931,6 +4978,7 @@ L2410:  LD      HL,2419H
         JR      C,L243C
         CP      1AH
         JP      C,L255C
+	
 L243c:  CP      33H
         JP      C,L2605
         CP      80H
@@ -4940,6 +4988,7 @@ L243c:  CP      33H
         CP      90H
         JR      NZ,L2410
         JP      L1CA3
+	
 L2451:  LD      HL,0BF9BH
         LD      A,(HL)
         INC     HL
@@ -4960,6 +5009,7 @@ L2451:  LD      HL,0BF9BH
         LD      (8C93H),A
         CALL    L0FC4
         JP      L1BDE
+	
 L247f:  PUSH    AF
         CALL    L068D
         LD      HL,MSG19				;03160H  Basis toepassingen instellen
@@ -5016,11 +5066,13 @@ L24d0:  OR      B
         LD      A,0FFH
         LD      (8C9CH),A
         JP      L2410
+	
 L24e9:  LD      HL,2556H
         LD      DE,89C6H
         LD      BC,0005H
         LDIR    
         JR      L24A2
+	
 L24f6:  CALL    L0FBC
         SUB     20H
         PUSH    AF
@@ -5048,6 +5100,7 @@ L2501:  SLA     E
         LD      A,0FFH
         LD      (8C9CH),A
         JP      L2410
+	
 L252c:  LD      HL,89C8H
 L252f:  LD      A,(HL)
         CP      20H
@@ -5200,6 +5253,7 @@ L2616:  LD      HL,MSG28					;35F3H  Aflevering stapels ## + CALCULATION ##
         LD      A,0FFH
         LD      (8C9CH),A
         JP      L2410
+	
 L263b:  LD      HL,0BF9BH
         LD      A,(HL)
         INC     HL
@@ -5212,6 +5266,7 @@ L263b:  LD      HL,0BF9BH
         CALL    MSG2BUFFER
         CALL    PIXELS2LCD
         JP      L2410
+	
 L2653:  CALL    L0FBC
         LD      HL,0A9BDH
         LD      DE,PIXELBUFFER
@@ -5224,6 +5279,7 @@ L2653:  CALL    L0FBC
         CALL    L0E98
         LD      HL,(89BAH)
         JP      (HL)
+	
 L2673:  CALL    L0FBC
         LD      (89BAH),HL
         LD      HL,PIXELBUFFER
@@ -5263,6 +5319,7 @@ L26c1:  LD      HL,26CAH
         JR      NZ,L26DB
         CALL    L0FBC
         JP      L2934
+	
 L26db:  CP      8EH
         JR      Z,L26EB
         CP      8FH
@@ -5270,6 +5327,7 @@ L26db:  CP      8EH
         CP      90H
         JR      NZ,L26C1
         JP      L1CA3
+	
 L26eb:  LD      A,(8A88H)
         CP      03H
         JR      C,L2702
@@ -5280,10 +5338,12 @@ L26eb:  LD      A,(8A88H)
         DEC     HL
         LD      (8A86H),HL
         JP      L27CD
+	
 L2702:  AND     A
         JP      Z,L268F
         CALL    L0FBC
         JP      L268F
+	
 L270c:  CALL    L04EF
         LD      A,(8A88H)
         AND     A
@@ -5291,6 +5351,7 @@ L270c:  CALL    L04EF
 L2715:  LD      (8A89H),BC
         LD      (8A8BH),DE
         JR      L2793
+	
 L271f:  CP      02H
         JR      Z,L2715
         LD      A,(8A89H)
@@ -5312,6 +5373,7 @@ L271f:  CP      02H
 L2747:  LD      HL,2750H
         CALL    L049E
         JP      L1AFF
+	
         LD      A,00H
         CALL    L06E5
         JR      C,L2747
@@ -5320,6 +5382,7 @@ L2747:  LD      HL,2750H
         CP      90H
         JR      NZ,L278C
         JP      L1CA3
+	
 L2763:  CALL    L0FBC
         LD      A,(8A88H)
         CP      01H
@@ -5335,6 +5398,7 @@ L2763:  CALL    L0FBC
         ADD     HL,DE
         LD      (8A86H),HL
         JP      L26C1
+	
 L278c:  CP      8FH
         JR      NZ,L2747
         JP      L2451
@@ -5367,8 +5431,10 @@ L2793:  LD      A,(8A88H)
         XOR     A
         LD      (8A8CH),A
         JR      L27D3
+	
 L27cd:  CALL    L0FBC
         JP      L26C1
+	
 L27d3:  CP      04H
         JP      NZ,L27CD
         LD      HL,(8A46H)
@@ -5475,12 +5541,14 @@ L289c:  LD      HL,8A93H
         LD      B,A
         LD      C,64H
         JR      L2906
+	
 L28e6:  CALL    L068D
         LD      HL,MSG16								;3096H Groter dan maximum 200%
         CALL    MSG2BUFFER
         CALL    L06A6
         LD      BC,6464H
         JR      L2906
+	
 L28f7:  CALL    L068D
         LD      HL,MSG17								;30EFH Percentage op minimum gezet
         CALL    MSG2BUFFER
@@ -5504,6 +5572,7 @@ L2906:  LD      A,B
         LD      HL,L2934
         CALL    L02ED
         JP      L1AFF
+	
 L2934:  LD      HL,0A9BDH
         LD      DE,PIXELBUFFER
         LD      BC,0800H
@@ -5515,6 +5584,7 @@ L2934:  LD      HL,0A9BDH
         CALL    L0E98
         LD      HL,(89BAH)
         JP      (HL)
+	
 L2951:  PUSH    HL
         AND     A
         SBC     HL,DE
@@ -5777,6 +5847,7 @@ L37c0:  JP      L3931
         JP      L39FD
         JP      L3A2A
         JP      L3A2E
+	
 L37d8:  CALL    L395B
         EX      DE,HL
         JP      Z,L382B
@@ -5827,6 +5898,7 @@ L380a:  CALL    L399D
         ADC     A,(HL)
         LD      (HL),A
         JP      L38FB
+	
 L3826:  POP     AF
         EX      DE,HL
         JP      M,L3834
@@ -5893,6 +5965,7 @@ L387a:  DEC     C
         AND     A
         CALL    NZ,L3972
         JP      L38FB
+	
 L3892:  LD      DE,803FH
         INC     HL
         LD      A,(DE)
@@ -5989,6 +6062,7 @@ L3910:  LD      A,D
         CALL    L3A87
         DEC     E
         JP      L3910
+	
 L391d:  LD      E,A
 L391e:  POP     AF
         POP     HL
@@ -6040,6 +6114,7 @@ L394d:  POP     DE
         LD      (HL),B
         EX      DE,HL
         JP      (HL)
+	
 L395b:  LD      E,(HL)
         INC     HL
         LD      D,(HL)
@@ -6167,8 +6242,8 @@ L39dd:  PUSH    HL
 
 L39f6:  CALL    L39FD
         RET     C
-
         JP      L3A2E
+	
 L39fd:  LD      HL,803EH
         LD      BC,L0000
         PUSH    BC
@@ -6217,6 +6292,7 @@ L3a2e:  LD      E,17H
         LD      HL,803EH
         CALL    L394D
         JP      L38FB
+	
 L3a3b:  PUSH    BC
         PUSH    DE
         LD      BC,L0000
@@ -6352,15 +6428,18 @@ L3b03:  LD      A,B
         OR      D
 L3b05:  LD      B,A
         JP      L3A9F
+	
 L3b09:  LD      A,B
         AND     E
         JP      Z,L3AFD
         LD      D,48H
         JP      L3AFD
+	
 L3b13:  LD      A,B
         AND     14H
         JP      NZ,L3B37
         JP      L3B03
+	
 L3b1c:  LD      A,B
         AND     E
         JP      NZ,L3B37
@@ -6368,6 +6447,7 @@ L3b1c:  LD      A,B
         OR      E
         AND     84H
         JP      L3B05
+	
 L3b28:  POP     HL
         LD      A,D
         POP     DE
@@ -6381,6 +6461,7 @@ L3b28:  POP     HL
         LD      E,A
         PUSH    DE
         JP      L3A9E
+	
 L3b37:  INC     B
         JP      L3B41
 L3b3b:  LD      A,B
@@ -6433,6 +6514,7 @@ L3b6d:  JP      Z,L3B5F
         NOP     
         LD      BC,0100H
         JP      L3B8D
+	
 L3b8a:  LD      BC,L0000
 L3b8d:  PUSH    HL
         PUSH    DE
@@ -6442,6 +6524,7 @@ L3b90:  DEC     E
         LD      (HL),2AH
         INC     HL
         JP      L3B90
+	
 L3b9a:  LD      A,(803FH)
         AND     A
         JP      Z,L3BF1
@@ -6473,8 +6556,10 @@ L3bc1:  LD      HL,3D09H
         DEC     C
         PUSH    BC
         JP      L3BC1
+	
 L3bd6:  CALL    L3CB1
         JP      L3BB8
+	
 L3bdc:  POP     BC
         INC     C
         POP     DE
@@ -6522,6 +6607,7 @@ L3c18:  LD      A,D
         INC     HL
 L3c1e:  LD      E,D
         JP      L3CCB
+	
 L3c22:  POP     AF
         DEC     A
         JP      M,L3C45
@@ -6546,6 +6632,7 @@ L3c39:  DEC     D
         INC     C
         JP      P,L3C1E
         JP      L3C39
+	
 L3c45:  LD      D,00H
         ADD     HL,DE
         SCF     
@@ -6580,6 +6667,7 @@ L3c71:  LD      A,C
         LD      C,A
         INC     D
         JP      L3C71
+	
 L3c7b:  LD      E,30H
         LD      A,D
         ADD     A,E
@@ -6609,6 +6697,7 @@ L3c99:  DEC     D
         CALL    L3892
         POP     DE
         JP      L3C99
+	
 L3ca8:  POP     HL
         EX      (SP),HL
         CALL    L37D8
@@ -6624,6 +6713,7 @@ L3cb1:  LD      HL,3B80H
         INC     C
         PUSH    BC
         JP      (HL)
+	
 L3cbc:  LD      (HL),20H
         INC     HL
         DEC     E
